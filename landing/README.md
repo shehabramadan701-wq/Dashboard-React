@@ -154,7 +154,18 @@ RTK Query بيتكفّل بالـ loading والكاش، ولو الداتا ل�
 | GET | `/quote-catalog` | `QuoteCatalog` |
 | POST | `/contact` | `{ ok: boolean }` |
 
-## الرفع (Vercel / Netlify)
+## الرفع
+
+### GitHub Pages (شغال أوتوماتيك)
+
+أي push على `main` بيغيّر حاجة في فولدر `landing` بيبني الموقع وينشره لوحده
+(`.github/workflows/pages.yml`)، على:
+
+**https://shehabramadan701-wq.github.io/Dashboard-React/**
+
+تتابع النشر من تاب **Actions** في الريبو.
+
+### Vercel / Netlify
 
 المشروع جوه فولدر `landing`، فاختار:
 
