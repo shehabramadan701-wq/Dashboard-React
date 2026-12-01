@@ -1,0 +1,129 @@
+import { AnimatePresence, motion } from 'framer-motion';
+import { ChevronLeft, ChevronRight, Quote, Star } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { useGetTestimonialsQuery } from '@/api/landingApi';
+import { Container } from '@/components/ui/Container';
+import { SectionHeading } from '@/components/ui/SectionHeading';
+import { Skeleton } from '@/components/ui/Skeleton';
+import { ease } from '@/lib/motion';
+
+const AUTOPLAY_MS = 6000;
+
+// الحالة دي محلية (useState) لأن مفيش component تاني محتاجها — مش كل حاجة لازم تبقى في Redux
+export function Testimonials() {
+  const { data: testimonials = [], isLoading } = useGetTestimonialsQuery();
+  const [[index, direction], setSlide] = useState<[number, number]>([0, 1]);
+  const [paused, setPaused] = useState(false);
+
+  const count = testimonials.length;
+  const go = (step: number) => setSlide(([current]) => [(current + step + count) % count, step]);
+
+  useEffect(() => {
+    if (paused || count === 0) return;
+    const timer = setTimeout(() => setSlide(([current]) => [(current + 1) % count, 1]), AUTOPLAY_MS);
+    return () => clearTimeout(timer);
+  }, [index, paused, count]);
+
+  const testimonial = testimonials[index];
+
+  return (
+    <section
+      id="testimonials"
+      className="relative mx-2 overflow-hidden rounded-[2rem] bg-brand-yellow py-24 text-ink md:mx-4 md:rounded-[3rem] md:py-32"
+    >
+      <Quote aria-hidden className="absolute -bottom-16 -left-10 h-96 w-96 rotate-180 text-ink/[0.06]" />
+
+      <Container className="relative">
+        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <SectionHeading tone="light" eyebrow="آراء العملاء" title="كلامهم أحلى من كلامنا" highlight="كلامهم" />
+          <div className="flex gap-3">
+            <NavButton label="السابق" onClick={() => go(-1)}>
+              <ChevronRight size={22} />
+            </NavButton>
+            <NavButton label="التالي" onClick={() => go(1)}>
+              <ChevronLeft size={22} />
+            </NavButton>
+          </div>
+        </div>
+
+        <div
+          className="relative mt-14 min-h-[19rem] md:min-h-[17rem]"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+        >
+          {isLoading || !testimonial ? (
+            <Skeleton className="h-64 bg-ink/10" />
+          ) : (
+            <AnimatePresence mode="wait" custom={direction}>
+              <motion.figure
+                key={testimonial.id}
+                custom={direction}
+                initial={{ opacity: 0, x: -60 * direction, filter: 'blur(6px)' }}
+                animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
+                exit={{ opacity: 0, x: 60 * direction, filter: 'blur(6px)' }}
+                transition={{ duration: 0.6, ease }}
+              >
+                <div className="flex gap-1">
+                  {Array.from({ length: testimonial.rating }).map((_, i) => (
+                    <Star key={i} size={20} className="fill-current" />
+                  ))}
+                </div>
+                <blockquote className="mt-6 max-w-5xl font-display text-2xl font-bold leading-[1.6] md:text-4xl md:leading-[1.5]">
+                  “{testimonial.quote}”
+                </blockquote>
+                <figcaption className="mt-10 flex items-center gap-4">
+                  <span className="grid h-14 w-14 place-items-center rounded-full bg-ink font-display text-xl font-black text-brand-yellow">
+                    {testimonial.name.replace('د. ', '').charAt(0)}
+                  </span>
+                  <div>
+                    <p className="font-bold">{testimonial.name}</p>
+                    <p className="text-sm text-ink/60">
+                      {testimonial.role} · {testimonial.company}
+                    </p>
+                  </div>
+                </figcaption>
+              </motion.figure>
+            </AnimatePresence>
+          )}
+        </div>
+
+        {/* مؤشر التقدّم */}
+        <div className="mt-12 flex gap-2">
+          {testimonials.map((item, i) => (
+            <button
+              key={item.id}
+              aria-label={`رأي ${i + 1}`}
+              onClick={() => setSlide([i, i > index ? 1 : -1])}
+              className="h-1.5 w-12 overflow-hidden rounded-full bg-ink/15"
+            >
+              {i === index && (
+                <motion.span
+                  key={`${index}-${paused}`}
+                  className="block h-full origin-right rounded-full bg-ink"
+                  initial={{ scaleX: paused ? 1 : 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: paused ? 0 : AUTOPLAY_MS / 1000, ease: 'linear' }}
+                />
+              )}
+              {i < index && <span className="block h-full rounded-full bg-ink/40" />}
+            </button>
+          ))}
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+function NavButton({ children, label, onClick }: { children: React.ReactNode; label: string; onClick: () => void }) {
+  return (
+    <motion.button
+      onClick={onClick}
+      aria-label={label}
+      whileHover={{ scale: 1.08 }}
+      whileTap={{ scale: 0.92 }}
+      className="grid h-14 w-14 place-items-center rounded-full border-2 border-ink transition-colors hover:bg-ink hover:text-brand-yellow"
+    >
+      {children}
+    </motion.button>
+  );
+}

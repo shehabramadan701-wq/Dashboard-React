@@ -1,0 +1,169 @@
+# نقطة — Landing Page (دعاية · إعلان · طباعة)
+
+لاندينج بيدج لشركة دعاية وإعلان ومطبعة، معمولة بـ **React + TypeScript + Redux Toolkit**،
+وفيها موشن وأنيميشن وانتقالات ناعمة، وكل الداتا **Dummy** وجاهزة تتبدّل بـ API حقيقي.
+
+> اسم الشركة واللوجو والأرقام والعملاء كلهم وهميين (للعرض بس) — غيّرهم من `src/config` و `src/data`.
+
+---
+
+## التشغيل
+
+```bash
+cd landing
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # نسخة الرفع في فولدر dist
+npm run preview    # تجربة نسخة الـ build
+```
+
+## التقنيات
+
+| الحاجة | المكتبة |
+| --- | --- |
+| UI | React 18 + TypeScript + Tailwind CSS |
+| State + الداتا | Redux Toolkit + RTK Query |
+| الأنيميشن | Framer Motion |
+| Smooth scroll | Lenis |
+| الأيقونات | lucide-react |
+
+## أقسام الصفحة
+
+1. **Preloader** — 3 دواير حبر (C / M / Y) بيتقابلوا + عدّاد + ستارة بتطلع لفوق
+2. **Hero** — عنوان بيطلع سطر سطر، كلمة بتتغير، مطبوعات عايمة بتتحرك مع الماوس (parallax)
+3. **Ribbons** — شريطين بيجروا عكس بعض
+4. **About** — النص بيتلوّن كلمة كلمة مع الـ scroll + أرقام بتعد
+5. **Services** — فلتر (الكل / دعاية / طباعة) + كروت بكشاف نور مع الماوس
+6. **Work** — بورتفوليو بفلتر + Modal بيكبر من الكارت (shared layout animation)
+7. **Process** — السكشن بيثبت والخطوات بتتحرك بالعرض مع الـ scroll
+8. **Pricing** — حاسبة أسعار تفاعلية، وبتملا فورم التواصل لوحدها
+9. **Testimonials** — سلايدر أوتوماتيك
+10. **Clients** — شريط لوجوهات
+11. **FAQ** — أكورديون
+12. **Contact** — فورم بـ validation + رسالة نجاح متحركة
+13. **Footer** — اسم كبير بيتملي ألوان مع الـ hover
+
+وكمان: ناف بار بيستخبى وانت نازل، منيو موبايل، cursor مخصص، شريط تقدّم، وزرار واتساب.
+
+---
+
+## هيكل الملفات
+
+```
+src/
+├── app/                 # Redux store + typed hooks
+│   ├── store.ts
+│   └── hooks.ts         # useAppDispatch / useAppSelector
+│
+├── api/                 # طبقة الـ API
+│   ├── client.ts        # 🔌 USE_MOCK: داتا وهمية ولا سيرفر حقيقي
+│   └── landingApi.ts    # RTK Query endpoints (useGetServicesQuery ...)
+│
+├── data/                # 📝 الداتا الوهمية (Dummy) — عدّل المحتوى من هنا
+│   ├── services.ts
+│   ├── projects.ts
+│   ├── content.ts       # أرقام، خطوات، آراء، عملاء، أسئلة
+│   └── quote.ts         # أسعار الحاسبة
+│
+├── config/              # ⚙️ بيانات ثابتة
+│   ├── site.ts          # اسم الشركة، التليفون، النصوص، الناف بار
+│   └── categories.ts    # أسماء الفلاتر
+│
+├── features/            # Redux slices (حالة الواجهة)
+│   ├── ui/              # الـ preloader + منيو الموبايل
+│   ├── services/        # فلتر الخدمات
+│   ├── portfolio/       # فلتر الأعمال + المشروع المفتوح
+│   ├── quote/           # اختيارات الحاسبة + calculateQuote (معادلة السعر)
+│   └── contact/         # بيانات فورم التواصل
+│
+├── components/
+│   ├── ui/              # قطع بتتكرر: Button, Reveal, SplitText, Marquee, Counter ...
+│   └── layout/          # Navbar, Footer, Preloader, Cursor ...
+│
+├── sections/            # كل سكشن في فولدر لوحده
+├── pages/HomePage.tsx   # ترتيب السكاشن
+├── hooks/               # useSmoothScroll, useActiveSection ...
+├── lib/                 # motion.ts (إعدادات الحركة), scroll.ts, utils.ts, icons.ts
+└── types/               # كل الـ Types في مكان واحد
+```
+
+## الداتا ماشية إزاي؟
+
+```
+data/*.ts  →  api/client.ts (request)  →  api/landingApi.ts (RTK Query)  →  السكشن
+                     ↑
+           USE_MOCK = true/false
+```
+
+جوه أي سكشن:
+
+```tsx
+const { data: services = [], isLoading } = useGetServicesQuery();
+```
+
+RTK Query بيتكفّل بالـ loading والكاش، ولو الداتا لسه موصلتش بيظهر Skeleton.
+
+### Redux بيتحكم في إيه؟
+
+| Slice | بيشيل إيه | مين بيستخدمه |
+| --- | --- | --- |
+| `ui` | الـ Preloader خلص؟ المنيو مفتوح؟ | Hero, Navbar, scroll lock |
+| `services` | الفلتر المختار | Services |
+| `portfolio` | الفلتر + المشروع المفتوح | Work, ProjectModal |
+| `quote` | المنتج، الكمية، الإضافات | Pricing |
+| `contact` | بيانات الفورم | ContactForm — والحاسبة والـ Modal بيملوه |
+
+الحاجات اللي محدش تاني محتاجها (زي السلايدر والأكورديون) فضلت `useState` عادي جوه الكومبوننت.
+
+---
+
+## أعدّل إزاي؟
+
+| عايز تغيّر | روح على |
+| --- | --- |
+| اسم الشركة / التليفون / واتساب / نصوص الـ Hero | `src/config/site.ts` |
+| الخدمات / الأعمال / الآراء / الأسئلة | `src/data/` |
+| الأسعار والخصومات | `src/data/quote.ts` |
+| معادلة حساب السعر | `src/features/quote/calculateQuote.ts` |
+| الألوان | `tailwind.config.js` → `colors` |
+| الخطوط | `index.html` (Google Fonts) + `tailwind.config.js` → `fontFamily` |
+| سرعة ونعومة الحركة | `src/lib/motion.ts` |
+| ترتيب السكاشن / شيل سكشن | `src/pages/HomePage.tsx` |
+| أيقونة جديدة | ضيفها في `src/lib/icons.ts` واستخدم اسمها في الداتا |
+
+**أغلفة الأعمال:** مرسومة بـ CSS (موك أب) بألوان كل مشروع — في `ProjectCover.tsx`.
+لو عندك صور حقيقية للشغل، حط `<img>` مكان `<Mockup />`.
+
+**كلمة ملوّنة في سكشن "مين إحنا":** حطها بين نجمتين في `site.about` — مثال: `*إبداعي*`.
+
+## ربط API حقيقي
+
+1. في `src/api/client.ts` خلي `USE_MOCK = false`
+2. انسخ `.env.example` لـ `.env` وحط عنوان السيرفر في `VITE_API_URL`
+3. السيرفر لازم يرجّع نفس شكل الداتا اللي في `src/types/index.ts`:
+
+| Method | Path | بيرجّع |
+| --- | --- | --- |
+| GET | `/services` | `Service[]` |
+| GET | `/projects` | `Project[]` |
+| GET | `/stats` | `Stat[]` |
+| GET | `/process` | `ProcessStep[]` |
+| GET | `/testimonials` | `Testimonial[]` |
+| GET | `/clients` | `Client[]` |
+| GET | `/faqs` | `Faq[]` |
+| GET | `/quote-catalog` | `QuoteCatalog` |
+| POST | `/contact` | `{ ok: boolean }` |
+
+## الرفع (Vercel / Netlify)
+
+المشروع جوه فولدر `landing`، فاختار:
+
+- **Root directory:** `landing`
+- **Build command:** `npm run build`
+- **Output directory:** `dist`
+
+## الأداء وسهولة الاستخدام
+
+- الحركة بتحترم إعداد **تقليل الحركة** (`prefers-reduced-motion`) عند المستخدم.
+- الـ cursor المخصص بيشتغل على الكمبيوتر بس، والموبايل بياخد الـ scroll الطبيعي.
+- الأزرار عليها `aria-label` والـ Modal بيتقفل بـ `Esc`.
