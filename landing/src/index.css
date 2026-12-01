@@ -70,7 +70,7 @@
   @apply h-2 w-full cursor-pointer appearance-none rounded-full;
   background: linear-gradient(
     to left,
-    theme('colors.brand.pink') var(--fill, 0%),
+    theme('colors.brand.pink.DEFAULT') var(--fill, 0%),
     theme('colors.ink.600') var(--fill, 0%)
   );
 }

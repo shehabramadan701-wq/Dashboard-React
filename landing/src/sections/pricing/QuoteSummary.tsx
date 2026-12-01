@@ -35,7 +35,8 @@ export function QuoteSummary({ product, quantity, options, result }: QuoteSummar
 
   return (
     <Reveal delay={0.1} className="lg:sticky lg:top-28">
-      <div className="relative overflow-hidden rounded-[2rem] bg-brand-pink p-7 text-white md:p-9">
+      <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-bl from-brand-pink-deep to-brand-pink-dark p-7 text-white md:p-9">
+        <div aria-hidden className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-brand-pink/40 blur-[80px]" />
         <div className="halftone absolute -left-10 -top-10 h-56 w-56 rounded-full text-white/15" />
 
         <p className="relative text-sm font-semibold text-white/75">السعر التقريبي</p>

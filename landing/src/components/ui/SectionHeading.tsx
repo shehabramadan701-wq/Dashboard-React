@@ -12,6 +12,8 @@ interface SectionHeadingProps {
   align?: 'start' | 'center';
   /** dark = على خلفية غامقة، light = على خلفية فاتحة، brand = على خلفية بينك */
   tone?: 'dark' | 'light' | 'brand';
+  /** md = عنوان أصغر درجة */
+  size?: 'lg' | 'md';
   className?: string;
 }
 
@@ -22,6 +24,7 @@ export function SectionHeading({
   description,
   align = 'start',
   tone = 'dark',
+  size = 'lg',
   className,
 }: SectionHeadingProps) {
   const styles = tones[tone];
@@ -40,7 +43,12 @@ export function SectionHeading({
         </span>
       </Reveal>
 
-      <h2 className="mt-5 text-4xl font-bold leading-[1.2] sm:text-5xl lg:text-6xl">
+      <h2
+        className={cn(
+          'mt-5 font-bold leading-[1.2]',
+          size === 'lg' ? 'text-4xl sm:text-5xl lg:text-6xl' : 'text-3xl sm:text-4xl lg:text-5xl',
+        )}
+      >
         <SplitText
           text={title}
           highlight={highlight}
@@ -79,9 +87,9 @@ const tones = {
     description: 'text-ink/60',
   },
   brand: {
-    eyebrow: 'border-white/30 text-white/90',
-    dot: 'bg-white',
-    highlight: 'text-ink',
+    eyebrow: 'border-white/25 text-white/85',
+    dot: 'bg-brand-pink-soft',
+    highlight: 'text-brand-pink-soft',
     description: 'text-white/80',
   },
 };

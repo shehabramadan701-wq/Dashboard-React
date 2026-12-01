@@ -29,13 +29,16 @@ export function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="relative mx-2 overflow-hidden rounded-[2rem] bg-brand-pink py-24 text-white md:mx-4 md:rounded-[3rem] md:py-32"
+      className="relative mx-2 overflow-hidden rounded-[2rem] bg-gradient-to-bl from-brand-pink-deep to-brand-pink-dark py-20 text-white md:mx-4 md:rounded-[3rem] md:py-28"
     >
-      <Quote aria-hidden className="absolute -bottom-16 -left-10 h-96 w-96 rotate-180 text-white/10" />
+      {/* إضاءة خفيفة + نقط بدل اللون الفاقع */}
+      <div aria-hidden className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-brand-pink/40 blur-[110px]" />
+      <div aria-hidden className="halftone absolute inset-0 text-white/[0.05]" />
+      <Quote aria-hidden className="absolute -bottom-16 -left-10 h-80 w-80 rotate-180 text-white/[0.06]" />
 
       <Container className="relative">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <SectionHeading tone="brand" eyebrow="آراء العملاء" title="كلامهم أحلى من كلامنا" highlight="كلامهم" />
+          <SectionHeading tone="brand" size="md" eyebrow="آراء العملاء" title="كلامهم أحلى من كلامنا" highlight="كلامهم" />
           <div className="flex gap-3">
             <NavButton label="السابق" onClick={() => go(-1)}>
               <ChevronRight size={22} />
@@ -47,7 +50,7 @@ export function Testimonials() {
         </div>
 
         <div
-          className="relative mt-14 min-h-[19rem] md:min-h-[17rem]"
+          className="relative mt-12 min-h-[16rem] md:min-h-[14rem]"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
@@ -65,14 +68,14 @@ export function Testimonials() {
               >
                 <div className="flex gap-1">
                   {Array.from({ length: testimonial.rating }).map((_, i) => (
-                    <Star key={i} size={20} className="fill-current" />
+                    <Star key={i} size={16} className="fill-current text-brand-pink-soft" />
                   ))}
                 </div>
-                <blockquote className="mt-6 max-w-5xl font-display text-2xl font-bold leading-[1.6] md:text-4xl md:leading-[1.5]">
+                <blockquote className="mt-5 max-w-4xl font-display text-xl font-semibold leading-[1.7] md:text-[1.75rem] md:leading-[1.6]">
                   “{testimonial.quote}”
                 </blockquote>
-                <figcaption className="mt-10 flex items-center gap-4">
-                  <span className="grid h-14 w-14 place-items-center rounded-full bg-white font-display text-xl font-black text-brand-pink">
+                <figcaption className="mt-8 flex items-center gap-4">
+                  <span className="grid h-12 w-12 place-items-center rounded-full bg-white font-display text-lg font-black text-brand-pink-deep">
                     {testimonial.name.replace('د. ', '').charAt(0)}
                   </span>
                   <div>
@@ -121,7 +124,7 @@ function NavButton({ children, label, onClick }: { children: React.ReactNode; la
       aria-label={label}
       whileHover={{ scale: 1.08 }}
       whileTap={{ scale: 0.92 }}
-      className="grid h-14 w-14 place-items-center rounded-full border-2 border-white transition-colors hover:bg-white hover:text-brand-pink"
+      className="grid h-12 w-12 place-items-center rounded-full border border-white/40 transition-colors hover:border-white hover:bg-white hover:text-brand-pink-deep"
     >
       {children}
     </motion.button>
