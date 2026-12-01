@@ -26,7 +26,7 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(function Pr
       transition={{ duration: 0.8, delay: (index % 3) * 0.1, ease, layout: { duration: 0.6, ease } }}
       className="group"
     >
-      <button onClick={onOpen} data-cursor="شوف" className="block w-full text-start">
+      <button onClick={onOpen} className="block w-full text-start">
         {/* layoutId بيخلّي الغلاف "يكبر" ويتنقل للـ Modal */}
         <motion.div layoutId={`cover-${project.id}`} className="overflow-hidden" style={{ borderRadius: 28 }}>
           <ProjectCover project={project} />

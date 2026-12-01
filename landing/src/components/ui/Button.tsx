@@ -19,7 +19,7 @@ interface ButtonProps {
 }
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-brand-yellow text-ink',
+  primary: 'bg-brand-pink text-white',
   dark: 'bg-ink text-paper',
   outline: 'border border-paper/20 text-paper hover:border-transparent',
   light: 'bg-paper text-ink',
@@ -53,7 +53,7 @@ export function Button({
   const content = (
     <>
       {/* لون بيملا الزرار من تحت لفوق مع الـ hover */}
-      <span className="absolute inset-0 translate-y-full rounded-full bg-brand-magenta transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0" />
+      <span className="absolute inset-0 translate-y-full rounded-full bg-brand-teal transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0" />
       <span className="relative z-10 flex items-center gap-2 transition-colors duration-300 group-hover:text-white">
         {children}
         {icon && <span className="transition-transform duration-300 group-hover:-translate-x-1">{icon}</span>}

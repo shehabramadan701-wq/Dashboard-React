@@ -6,9 +6,9 @@ import { cn } from '@/lib/utils';
 import type { BrandColor, Service } from '@/types';
 
 const colors: Record<BrandColor, { bg: string; glow: string }> = {
-  cyan: { bg: 'bg-brand-cyan', glow: 'rgba(30, 200, 242, 0.16)' },
-  magenta: { bg: 'bg-brand-magenta', glow: 'rgba(255, 46, 136, 0.16)' },
-  yellow: { bg: 'bg-brand-yellow', glow: 'rgba(255, 212, 59, 0.14)' },
+  pink: { bg: 'bg-brand-pink text-white', glow: 'rgba(226, 38, 143, 0.16)' },
+  teal: { bg: 'bg-brand-teal text-white', glow: 'rgba(34, 181, 175, 0.16)' },
+  gray: { bg: 'bg-paper text-ink', glow: 'rgba(242, 242, 244, 0.1)' },
 };
 
 /** كارت الخدمة: فيه "كشاف" نور بيمشي مع الماوس */
@@ -43,7 +43,7 @@ export const ServiceCard = forwardRef<HTMLElement, { service: Service; index: nu
         <div className="relative flex items-start justify-between">
           <span
             className={cn(
-              'grid h-14 w-14 place-items-center rounded-2xl text-ink transition-transform duration-500 group-hover:-rotate-12 group-hover:scale-110',
+              'grid h-14 w-14 place-items-center rounded-2xl transition-transform duration-500 group-hover:-rotate-12 group-hover:scale-110',
               color.bg,
             )}
           >

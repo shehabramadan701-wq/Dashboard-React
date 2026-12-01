@@ -14,7 +14,7 @@ export const processSteps: ProcessStep[] = [
     description: 'قعدة أو مكالمة نفهم فيها براندك، جمهورك، وهدفك من الحملة أو المطبوعات.',
     icon: 'ear',
     duration: 'يوم 1',
-    color: 'cyan',
+    color: 'teal',
   },
   {
     id: 'plan',
@@ -22,7 +22,7 @@ export const processSteps: ProcessStep[] = [
     description: 'نحط استراتيجية واضحة: الرسالة، القنوات، والمطبوعات المناسبة لميزانيتك.',
     icon: 'lightbulb',
     duration: 'يوم 2 – 3',
-    color: 'yellow',
+    color: 'gray',
   },
   {
     id: 'design',
@@ -30,7 +30,7 @@ export const processSteps: ProcessStep[] = [
     description: 'فريق التصميم يقدّملك أكتر من اتجاه، ونعدّل لحد ما نوصل للي في دماغك بالظبط.',
     icon: 'pen-tool',
     duration: 'يوم 4 – 7',
-    color: 'magenta',
+    color: 'pink',
   },
   {
     id: 'proof',
@@ -38,7 +38,7 @@ export const processSteps: ProcessStep[] = [
     description: 'بروفة مطبوعة حقيقية تشوف فيها الألوان والخامة بعينك قبل الطباعة النهائية.',
     icon: 'eye',
     duration: 'يوم 8',
-    color: 'cyan',
+    color: 'teal',
   },
   {
     id: 'print',
@@ -46,7 +46,7 @@ export const processSteps: ProcessStep[] = [
     description: 'طباعة على أحدث مكن أوفست وديجيتال، مع مراجعة جودة على كل دفعة.',
     icon: 'printer',
     duration: 'يوم 9 – 11',
-    color: 'yellow',
+    color: 'gray',
   },
   {
     id: 'launch',
@@ -54,7 +54,7 @@ export const processSteps: ProcessStep[] = [
     description: 'توصيل لحد باب شركتك في كل المحافظات، وإطلاق الحملة أونلاين وأوفلاين.',
     icon: 'rocket',
     duration: 'يوم 12',
-    color: 'magenta',
+    color: 'pink',
   },
 ];
 

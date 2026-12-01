@@ -28,8 +28,7 @@ export function WhatsAppButton() {
           whileTap={{ scale: 0.9 }}
           transition={{ type: 'spring', stiffness: 300, damping: 20 }}
         >
-          <span className="absolute inset-0 animate-ping rounded-full bg-[#25D366] opacity-30" />
-          <MessageCircle className="relative" size={26} />
+          <MessageCircle size={26} />
         </motion.a>
       )}
     </AnimatePresence>

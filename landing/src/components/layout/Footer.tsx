@@ -1,8 +1,9 @@
-import { motion } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
+import { useRef } from 'react';
 import { ArrowUp } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { Icon } from '@/components/ui/Icon';
-import { Logo } from '@/components/ui/Logo';
+import { Logo, Wordmark } from '@/components/ui/Logo';
 import { useGetServicesQuery } from '@/api/landingApi';
 import { site } from '@/config/site';
 import { ease } from '@/lib/motion';
@@ -17,7 +18,7 @@ export function Footer() {
         <div>
           <Logo />
           <p className="mt-5 max-w-xs leading-relaxed text-paper/55">
-            استوديو دعاية وإعلان ومطبعة تحت سقف واحد. من الفكرة لحد آخر نقطة حبر.
+            ميركادو للدعاية والتسويق والطباعة — من أول الفكرة لحد ما براندك يوصل للناس.
           </p>
           <div className="mt-6 flex gap-2">
             {site.socials.map((social) => (
@@ -25,7 +26,7 @@ export function Footer() {
                 key={social.name}
                 href={social.href}
                 aria-label={social.name}
-                className="grid h-11 w-11 place-items-center rounded-full border border-paper/15 text-paper/70 transition-all duration-300 hover:-translate-y-1 hover:border-brand-yellow hover:bg-brand-yellow hover:text-ink"
+                className="grid h-11 w-11 place-items-center rounded-full border border-paper/15 text-paper/70 transition-all duration-300 hover:-translate-y-1 hover:border-brand-pink hover:bg-brand-pink hover:text-white"
               >
                 <Icon name={social.icon} size={18} />
               </a>
@@ -55,34 +56,38 @@ export function Footer() {
 
         <FooterColumn title="تواصل">
           <li>
-            <a href={`tel:${site.phone}`} dir="ltr" className="footer-link">
+            <a href={`tel:${site.phone.replace(/\s/g, '')}`} dir="ltr" className="footer-link">
               {site.phone}
             </a>
           </li>
-          <li>
-            <a href={`mailto:${site.email}`} className="footer-link">
-              {site.email}
-            </a>
-          </li>
-          <li className="text-paper/55">{site.address}</li>
-          <li className="text-paper/55">{site.hours}</li>
+          {site.website && (
+            <li>
+              <a href={`https://${site.website}`} target="_blank" rel="noreferrer" dir="ltr" className="footer-link">
+                {site.website}
+              </a>
+            </li>
+          )}
+          {site.email && (
+            <li>
+              <a href={`mailto:${site.email}`} className="footer-link">
+                {site.email}
+              </a>
+            </li>
+          )}
+          {site.address && <li className="text-paper/55">{site.address}</li>}
+          {site.hours && <li className="text-paper/55">{site.hours}</li>}
         </FooterColumn>
       </Container>
 
-      {/* الاسم الكبير — بيتملي بالألوان مع الـ hover */}
+      {/* الاسم الكبير — بيترسم حرف حرف أول ما يظهر */}
       <motion.div
-        className="group mt-16 select-none text-center"
-        initial={{ opacity: 0, y: 80 }}
+        className="mx-auto mt-16 max-w-7xl px-5 text-paper/25 sm:px-8"
+        initial={{ opacity: 0, y: 60 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 1.2, ease }}
       >
-        <span
-          dir="ltr"
-          className="block bg-gradient-to-r from-brand-cyan via-brand-magenta to-brand-yellow bg-clip-text bg-no-repeat font-display text-[22vw] font-black leading-[0.85] tracking-tighter text-transparent transition-[background-size] duration-1000 ease-out [-webkit-text-stroke:1.5px_rgba(245,240,230,0.25)] [background-size:0%_100%] group-hover:[background-size:100%_100%]"
-        >
-          {site.latinName}
-        </span>
+        <InViewWordmark />
       </motion.div>
 
       {/* مسافة على الشمال علشان زرار الواتساب العايم ميغطيش زرار "لفوق" */}
@@ -102,6 +107,17 @@ export function Footer() {
         </button>
       </Container>
     </footer>
+  );
+}
+
+function InViewWordmark() {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, margin: '-80px' });
+  return (
+    <div ref={ref} dir="ltr" className="transition-colors duration-700 hover:text-brand-pink">
+      {inView && <Wordmark draw className="w-full" />}
+      {!inView && <div className="aspect-[274/42] w-full" />}
+    </div>
   );
 }
 

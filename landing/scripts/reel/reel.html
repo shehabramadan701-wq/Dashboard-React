@@ -1,0 +1,229 @@
+<!doctype html>
+<!--
+  🎬 شوريل ميركادو (15 ثانية) — موشن جرافيك معمول بـ HTML + GSAP.
+  الملف ده بيترسم فريم فريم ويتحوّل لفيديو MP4 بالسكريبت render.cjs.
+  تقدر تفتحه في المتصفح وتتفرج عليه شغال لوحده.
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+  :root { --pink: #E2268F; --teal: #22B5AF; --ink: #1B1C21; --paper: #F2F2F4; --gray: #8B8E98; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 720px; overflow: hidden; background: var(--paper); }
+  body { font-family: 'IBM Plex Sans Arabic', sans-serif; }
+  .stage { position: relative; width: 1280px; height: 720px; overflow: hidden; }
+  .layer { position: absolute; inset: 0; }
+  .dots { background-image: radial-gradient(rgba(27,28,33,.09) 1.4px, transparent 1.8px); background-size: 22px 22px; }
+  .dots-light { background-image: radial-gradient(rgba(255,255,255,.14) 1.4px, transparent 1.8px); background-size: 22px 22px; }
+  .display { font-family: 'Alexandria', sans-serif; font-weight: 900; }
+  svg .draw { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+
+  /* 1) اللوجو */
+  #mark { position: absolute; left: 530px; top: 250px; width: 220px; height: 220px; }
+  #word { position: absolute; left: 490px; top: 322px; width: 470px; color: var(--ink); }
+  #tag { position: absolute; left: 492px; top: 410px; width: 600px; direction: ltr; text-align: left; white-space: nowrap;
+         color: var(--teal); font: 700 14px 'Alexandria'; letter-spacing: .16em; }
+
+  /* 2) الكلمات على البينك */
+  #wipe-pink { position: absolute; left: 340px; top: 310px; width: 100px; height: 100px; border-radius: 50%; background: var(--pink); transform: scale(0); }
+  #words { background: var(--pink); opacity: 0; }
+  .word-mask { position: absolute; left: 0; right: 0; top: 205px; height: 300px; overflow: hidden; text-align: center; }
+  .word { position: absolute; left: 0; right: 0; top: 0; color: #fff; font-size: 200px; line-height: 300px; }
+  .bar { position: absolute; left: 540px; top: 520px; width: 200px; height: 14px; border-radius: 99px; background: var(--teal); }
+  .count { position: absolute; left: 60px; bottom: 48px; direction: ltr; color: rgba(255,255,255,.8); font: 700 22px 'Alexandria'; }
+  .brand-tag { position: absolute; right: 60px; bottom: 48px; color: rgba(255,255,255,.8); font: 700 18px 'Alexandria'; direction: ltr; letter-spacing: .2em; }
+
+  /* 3) الموك أب على التيل */
+  #wipe-teal { background: var(--teal); }
+  #mock-title { position: absolute; top: 70px; left: 0; right: 0; text-align: center; color: #fff; font-size: 58px; }
+  .mock { position: absolute; }
+  .caption { position: absolute; left: 0; right: 0; bottom: -58px; text-align: center; color: #fff; font: 700 26px 'Alexandria'; }
+  #billboard { left: 80px; top: 250px; width: 390px; }
+  #billboard .face { height: 220px; border: 10px solid var(--ink); border-radius: 10px; background: var(--pink); display: flex; flex-direction: column; justify-content: center; padding: 0 34px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.4); }
+  #billboard .face b { color: #fff; font: 900 46px 'Alexandria'; white-space: nowrap; }
+  #billboard .face i { display: block; margin-top: 12px; width: 120px; height: 10px; border-radius: 9px; background: #fff; }
+  #billboard .legs { display: flex; justify-content: space-around; padding: 0 90px; }
+  #billboard .legs span { width: 14px; height: 70px; background: var(--ink); }
+  #phone { left: 555px; top: 200px; width: 175px; height: 360px; border-radius: 32px; background: #111; padding: 9px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.45); }
+  #phone .screen { width: 100%; height: 100%; border-radius: 24px; background: #fff; overflow: hidden; }
+  #phone .top { display: flex; gap: 8px; align-items: center; padding: 26px 12px 10px; }
+  #phone .top span:first-child { width: 26px; height: 26px; border-radius: 50%; background: var(--pink); }
+  #phone .top span:last-child { width: 70px; height: 8px; border-radius: 8px; background: #ddd; }
+  #phone .post { height: 157px; background: linear-gradient(135deg, var(--pink), var(--teal)); display: grid; place-items: center; text-align: center; padding: 0 12px; color: #fff; font: 900 21px/1.3 'Alexandria'; }
+  #phone .likes { display: flex; align-items: center; gap: 8px; padding: 12px; direction: ltr; font: 800 20px 'Alexandria'; color: var(--ink); }
+  #phone .likes svg { width: 24px; height: 24px; fill: var(--pink); }
+  #phone .lines span { display: block; height: 8px; margin: 8px 12px; border-radius: 8px; background: #e6e6e6; }
+  #card { left: 815px; top: 290px; width: 360px; height: 205px; border-radius: 16px; background: var(--paper); padding: 26px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.4); }
+  #card .row { display: flex; align-items: center; gap: 14px; direction: ltr; }
+  #card .info { position: absolute; left: 26px; right: 26px; bottom: 24px; display: flex; justify-content: space-between; direction: ltr; font: 700 15px 'Alexandria'; color: var(--ink); }
+
+  /* 4) الختام */
+  #wipe-dark { background: var(--ink); }
+  #end-mark { position: absolute; left: 585px; top: 110px; width: 110px; height: 110px; }
+  .end-line { position: absolute; left: 0; right: 0; text-align: center; color: #fff; font-size: 92px; line-height: 130px; overflow: hidden; height: 130px; }
+  .end-line span { display: inline-block; }
+  #end-contact { position: absolute; left: 0; right: 0; top: 560px; text-align: center; direction: ltr; color: var(--teal); font: 800 30px 'Alexandria'; letter-spacing: .02em; }
+  #wipe-light { background: var(--paper); }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="layer dots"></div>
+
+  <!-- 1) اللوجو -->
+  <div id="logo-scene" class="layer">
+    <svg id="mark" viewBox="0 0 100 100">
+      <circle class="c" cx="50" cy="50" r="50" fill="#E2268F" />
+      <path class="m draw" pathLength="1" d="M30 70 V44 Q30 32 41 32 Q47 32 50 39 Q53 32 59 32 Q70 32 70 44 V70" fill="none" stroke="#fff" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" />
+      <circle class="d" cx="50" cy="61" r="5.5" fill="#fff" />
+    </svg>
+    <svg id="word" viewBox="0 0 274 42">
+      <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path class="draw" pathLength="1" d="M4 37 V14 Q4 5 13 5 Q17.5 5 20 10 Q22.5 5 27 5 Q36 5 36 14 V37" />
+        <path class="draw" pathLength="1" d="M74 5 H55 Q48 5 48 12 V30 Q48 37 55 37 H74 M48 21 H70" />
+        <path class="draw" pathLength="1" d="M84 37 V12 Q84 5 91 5 H104 Q112 5 112 13 Q112 21 104 21 H84 M101 21 L112 37" />
+        <path class="draw" pathLength="1" d="M150 5 H129 Q122 5 122 12 V30 Q122 37 129 37 H150" />
+        <path class="draw" pathLength="1" d="M158 37 L170.5 8.5 Q173 3 175.5 8.5 L188 37" />
+        <path class="draw" pathLength="1" d="M198 5 V37 H218 Q228 37 228 27 V15 Q228 5 218 5 Z" />
+        <path class="draw" pathLength="1" d="M248 5 H260 Q270 5 270 15 V27 Q270 37 260 37 H248 Q238 37 238 27 V15 Q238 5 248 5 Z" />
+      </g>
+      <circle class="wd" cx="20" cy="29" r="3" fill="currentColor" />
+    </svg>
+    <div id="tag">FOR ADVERTISING &amp; MARKETING SERVICES</div>
+    <div id="wipe-pink"></div>
+  </div>
+
+  <!-- 2) كلمات -->
+  <div id="words" class="layer dots-light">
+    <div class="word-mask">
+      <div class="word display">إعلان</div>
+      <div class="word display">تسويق</div>
+      <div class="word display">طباعة</div>
+      <div class="word display">هوية</div>
+    </div>
+    <div class="bar"></div>
+    <div class="count" id="count">01 / 04</div>
+    <div class="brand-tag">MERCADO</div>
+  </div>
+
+  <!-- 3) موك أب -->
+  <div id="wipe-teal" class="layer dots-light">
+    <div id="mock-title" class="display">من الفكرة… للتنفيذ</div>
+    <div id="billboard" class="mock">
+      <div class="face"><b>حملتك هنا</b><i></i></div>
+      <div class="legs"><span></span><span></span></div>
+      <div class="caption" style="bottom:-40px">حملات</div>
+    </div>
+    <div id="phone" class="mock">
+      <div class="screen">
+        <div class="top"><span></span><span></span></div>
+        <div class="post">عرض الصيف</div>
+        <div class="likes"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.7 1.1 5.2 3 1.5-1.9 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg><span id="likes">0</span></div>
+        <div class="lines"><span style="width:80%"></span><span style="width:55%"></span></div>
+      </div>
+      <div class="caption">سوشيال</div>
+    </div>
+    <div id="card" class="mock">
+      <div class="row">
+        <svg viewBox="0 0 100 100" width="64" height="64"><circle cx="50" cy="50" r="50" fill="#E2268F"/><path d="M30 70 V44 Q30 32 41 32 Q47 32 50 39 Q53 32 59 32 Q70 32 70 44 V70" fill="none" stroke="#fff" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="61" r="5.5" fill="#fff"/></svg>
+        <svg viewBox="0 0 274 42" width="190" style="color:#1B1C21"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 37 V14 Q4 5 13 5 Q17.5 5 20 10 Q22.5 5 27 5 Q36 5 36 14 V37"/><path d="M74 5 H55 Q48 5 48 12 V30 Q48 37 55 37 H74 M48 21 H70"/><path d="M84 37 V12 Q84 5 91 5 H104 Q112 5 112 13 Q112 21 104 21 H84 M101 21 L112 37"/><path d="M150 5 H129 Q122 5 122 12 V30 Q122 37 129 37 H150"/><path d="M158 37 L170.5 8.5 Q173 3 175.5 8.5 L188 37"/><path d="M198 5 V37 H218 Q228 37 228 27 V15 Q228 5 218 5 Z"/><path d="M248 5 H260 Q270 5 270 15 V27 Q270 37 260 37 H248 Q238 37 238 27 V15 Q238 5 248 5 Z"/></g><circle cx="20" cy="29" r="3" fill="currentColor"/></svg>
+      </div>
+      <div class="info"><span>0100 151 8887</span><span style="color:#E2268F">mercadoegypt.net</span></div>
+      <div class="caption" style="bottom:-70px">طباعة</div>
+    </div>
+  </div>
+
+  <!-- 4) الختام -->
+  <div id="wipe-dark" class="layer dots-light">
+    <svg id="end-mark" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#E2268F"/><path d="M30 70 V44 Q30 32 41 32 Q47 32 50 39 Q53 32 59 32 Q70 32 70 44 V70" fill="none" stroke="#fff" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="61" r="5.5" fill="#fff"/></svg>
+    <div class="end-line display" style="top:250px"><span>خلّي براندك</span></div>
+    <div class="end-line display" style="top:375px"><span style="color:#E2268F">يتشاف</span></div>
+    <div id="end-contact">0100 151 8887 · mercadoegypt.net</div>
+  </div>
+
+  <div id="wipe-light" class="layer dots"></div>
+</div>
+
+<script src="../../node_modules/gsap/dist/gsap.min.js"></script>
+<script>
+  // الحالة الأولى لكل حاجة (بالنسبة المئوية)
+  gsap.set('.word, .end-line span', { yPercent: 110 });
+  gsap.set('.bar', { scaleX: 0 });
+  gsap.set('.draw', { opacity: 0 }); // يخفي نقط أطراف الخطوط قبل ما تترسم
+  gsap.set('#wipe-teal', { xPercent: 100 });
+  gsap.set('#wipe-dark, #wipe-light', { yPercent: 100 });
+
+  const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+  const likes = { value: 0 };
+  const count = document.getElementById('count');
+
+  // 1) اللوجو بيترسم
+  tl.from('#mark .c', { scale: 0, transformOrigin: '50% 50%', duration: 0.8, ease: 'back.out(1.7)' }, 0.3)
+    .to('#mark .m', { strokeDashoffset: 0, opacity: 1, duration: 0.9, ease: 'power2.inOut' }, 0.8)
+    .from('#mark .d', { y: -70, opacity: 0, duration: 0.7, ease: 'bounce.out' }, 1.5)
+    .to('#mark', { x: -250, scale: 0.62, duration: 0.9, ease: 'power3.inOut' }, 2.2)
+    .to('#word .draw', { strokeDashoffset: 0, opacity: 1, duration: 0.6, stagger: 0.09, ease: 'power2.out' }, 2.6)
+    .from('#word .wd', { scale: 0, transformOrigin: '50% 50%', duration: 0.4, ease: 'back.out(3)' }, 3.25)
+    .from('#tag', { opacity: 0, letterSpacing: '0.8em', duration: 0.9 }, 3.3);
+
+  // 2) الدايرة البينك بتفتح المشهد + الكلمات
+  tl.to('#wipe-pink', { scale: 24, duration: 0.9, ease: 'power3.in' }, 4.4)
+    .set('#words', { opacity: 1 }, 5.3);
+  const words = gsap.utils.toArray('.word');
+  words.forEach((word, i) => {
+    const start = 5.35 + i * 0.75;
+    tl.to(word, { yPercent: 0, duration: 0.45, ease: 'power4.out' }, start)
+      .fromTo('.bar', { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: 'power3.out', immediateRender: false }, start + 0.1);
+    if (i < words.length - 1) {
+      tl.to(word, { yPercent: -110, duration: 0.35, ease: 'power3.in' }, start + 0.55);
+    }
+  });
+
+  // 3) الموك أب
+  tl.to('#wipe-teal', { xPercent: 0, duration: 0.6, ease: 'power4.inOut' }, 8.45)
+    .from('#mock-title', { y: 40, opacity: 0, duration: 0.6 }, 8.9)
+    .from('#billboard', { y: 560, rotate: -8, duration: 0.9, ease: 'back.out(1.2)' }, 9.0)
+    .from('#phone', { y: 600, rotate: 6, duration: 0.9, ease: 'back.out(1.2)' }, 9.15)
+    .from('#card', { y: 560, rotate: 14, duration: 0.9, ease: 'back.out(1.2)' }, 9.3)
+    .to('#card', { rotate: 6, duration: 0.6 }, 10.1)
+    .to(likes, {
+      value: 12000,
+      duration: 1.6,
+      ease: 'power2.out',
+      onUpdate: () => {
+        const v = likes.value;
+        document.getElementById('likes').textContent = v >= 1000 ? (v / 1000).toFixed(1) + 'K' : Math.round(v);
+      },
+    }, 9.8);
+
+  // 4) الختام
+  tl.to('#wipe-dark', { yPercent: 0, duration: 0.6, ease: 'power4.inOut' }, 11.8)
+    .from('#end-mark', { scale: 0, transformOrigin: '50% 50%', duration: 0.6, ease: 'back.out(2)' }, 12.3)
+    .to('.end-line span', { yPercent: 0, duration: 0.8, stagger: 0.15, ease: 'power4.out' }, 12.4)
+    .from('#end-contact', { y: 30, opacity: 0, duration: 0.6 }, 12.9)
+    // الرجوع لأول الفيديو (علشان يتكرر من غير قطع)
+    .to('#wipe-light', { yPercent: 0, duration: 0.6, ease: 'power4.inOut' }, 14.4)
+    .set({}, {}, 15);
+
+  // عدّاد الكلمات (01 / 04) محسوب من الوقت علطول
+  tl.eventCallback('onUpdate', () => {
+    const i = Math.min(3, Math.max(0, Math.floor((tl.time() - 5.35) / 0.75)));
+    count.textContent = `0${i + 1} / 04`;
+  });
+
+  window.reelDuration = tl.duration();
+  window.seek = (t) => {
+    tl.seek(t, false);
+  };
+
+  // لو فتحت الملف في المتصفح: بيشتغل لوحده ويتكرر
+  if (!navigator.webdriver) {
+    document.fonts.ready.then(() => { tl.repeat(-1); tl.play(0); });
+  }
+</script>
+</body>
+</html>

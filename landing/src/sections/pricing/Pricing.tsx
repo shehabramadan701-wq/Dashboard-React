@@ -35,7 +35,7 @@ export function Pricing() {
 
   return (
     <section id="pricing" className="relative overflow-hidden py-24 md:py-32">
-      <div aria-hidden className="absolute left-1/2 top-1/3 h-[30rem] w-[50rem] -translate-x-1/2 rounded-full bg-brand-cyan/10 blur-[140px]" />
+      <div aria-hidden className="absolute left-1/2 top-1/3 h-[30rem] w-[50rem] -translate-x-1/2 rounded-full bg-brand-teal/10 blur-[140px]" />
 
       <Container className="relative">
         <SectionHeading
@@ -66,20 +66,20 @@ export function Pricing() {
                       className={cn(
                         'relative rounded-2xl border p-4 text-start transition-all duration-300',
                         active
-                          ? 'border-brand-yellow bg-brand-yellow/10'
+                          ? 'border-brand-pink bg-brand-pink/10'
                           : 'border-paper/10 hover:border-paper/30 hover:bg-paper/5',
                       )}
                     >
                       {active && (
                         <motion.span
                           layoutId="product-check"
-                          className="absolute left-3 top-3 grid h-6 w-6 place-items-center rounded-full bg-brand-yellow text-ink"
+                          className="absolute left-3 top-3 grid h-6 w-6 place-items-center rounded-full bg-brand-pink text-white"
                           transition={{ type: 'spring', stiffness: 400, damping: 30 }}
                         >
                           <Check size={14} strokeWidth={3} />
                         </motion.span>
                       )}
-                      <Icon name={item.icon} size={24} className={active ? 'text-brand-yellow' : 'text-paper/70'} />
+                      <Icon name={item.icon} size={24} className={active ? 'text-brand-pink' : 'text-paper/70'} />
                       <p className="mt-3 text-sm font-bold">{item.name}</p>
                       <p className="mt-1 text-xs text-paper/50">
                         من {formatPrice(item.unitPrice)} / {item.unit}
@@ -137,16 +137,16 @@ export function Pricing() {
                       aria-pressed={active}
                       className={cn(
                         'flex flex-col rounded-2xl border p-4 text-start transition-all duration-300',
-                        active ? 'border-brand-magenta bg-brand-magenta/10' : 'border-paper/10 hover:border-paper/30',
+                        active ? 'border-brand-teal bg-brand-teal/10' : 'border-paper/10 hover:border-paper/30',
                       )}
                     >
                       <div className="flex items-center justify-between">
-                        <Icon name={option.icon} size={20} className={active ? 'text-brand-magenta' : 'text-paper/60'} />
+                        <Icon name={option.icon} size={20} className={active ? 'text-brand-teal' : 'text-paper/60'} />
                         {/* سويتش صغير */}
                         <span
                           className={cn(
                             'flex h-5 w-9 items-center rounded-full p-0.5 transition-colors',
-                            active ? 'bg-brand-magenta' : 'bg-paper/15',
+                            active ? 'bg-brand-teal' : 'bg-paper/15',
                           )}
                         >
                           <motion.span
@@ -179,7 +179,7 @@ export function Pricing() {
 function StepLabel({ number, title, className }: { number: string; title: string; className?: string }) {
   return (
     <p className={cn('flex items-center gap-3 text-lg font-bold', className)}>
-      <span dir="ltr" className="font-display text-sm text-brand-yellow">
+      <span dir="ltr" className="font-display text-sm text-brand-pink">
         {number}
       </span>
       {title}

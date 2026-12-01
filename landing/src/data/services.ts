@@ -8,7 +8,7 @@ export const services: Service[] = [
       'من الفكرة والكونسبت لحد التنفيذ على الأرض والسوشيال — حملة متكاملة بتتكلم بصوت واحد.',
     icon: 'megaphone',
     category: 'ads',
-    color: 'magenta',
+    color: 'pink',
     tags: ['استراتيجية', 'كونسبت', 'إطلاق'],
   },
   {
@@ -18,7 +18,7 @@ export const services: Service[] = [
       'لوجو، ألوان، خطوط، ودليل استخدام كامل يخلّي براندك مميز ومتّسق في كل مكان.',
     icon: 'palette',
     category: 'ads',
-    color: 'yellow',
+    color: 'gray',
     tags: ['لوجو', 'دليل هوية', 'تسمية'],
   },
   {
@@ -28,7 +28,7 @@ export const services: Service[] = [
       'محتوى بيوقّف السكرول، وإعلانات ممولة مستهدفة بدقة على فيسبوك وإنستجرام وتيك توك.',
     icon: 'trending-up',
     category: 'ads',
-    color: 'cyan',
+    color: 'teal',
     tags: ['محتوى', 'إعلانات', 'تقارير'],
   },
   {
@@ -37,7 +37,7 @@ export const services: Service[] = [
     description: 'فيديوهات إعلانية وموشن جرافيك بيشرح منتجك في ثواني ويخلّي الناس تفتكره.',
     icon: 'clapperboard',
     category: 'ads',
-    color: 'magenta',
+    color: 'pink',
     tags: ['موشن', 'مونتاج', 'ريلز'],
   },
   {
@@ -47,7 +47,7 @@ export const services: Service[] = [
       'كميات كبيرة بجودة ثابتة وألوان مظبوطة: كتالوجات، مجلات، بروشورات وفلايرز.',
     icon: 'printer',
     category: 'print',
-    color: 'cyan',
+    color: 'teal',
     tags: ['كتالوجات', 'بروشورات', 'مجلات'],
   },
   {
@@ -57,7 +57,7 @@ export const services: Service[] = [
       'للكميات الصغيرة والطلبات المستعجلة — جاهزة في نفس اليوم من غير ما تضحّي بالجودة.',
     icon: 'zap',
     category: 'print',
-    color: 'yellow',
+    color: 'gray',
     tags: ['نفس اليوم', 'كميات صغيرة', 'كروت'],
   },
   {
@@ -66,7 +66,7 @@ export const services: Service[] = [
     description: 'بانرات، رول أب، لافتات محلات وبيلبوردات — تصميم وطباعة وتركيب.',
     icon: 'signpost',
     category: 'print',
-    color: 'magenta',
+    color: 'pink',
     tags: ['بيلبورد', 'رول أب', 'تركيب'],
   },
   {
@@ -75,7 +75,7 @@ export const services: Service[] = [
     description: 'علب منتجات، شنط ورق، وستيكرز بتخلّي تجربة فتح المنتج نفسها إعلان.',
     icon: 'package',
     category: 'print',
-    color: 'cyan',
+    color: 'teal',
     tags: ['علب', 'شنط', 'ستيكرز'],
   },
 ];

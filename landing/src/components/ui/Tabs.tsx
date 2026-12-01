@@ -35,7 +35,7 @@ export function Tabs<T extends string>({ options, value, onChange, layoutId, ton
               'relative shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-300 sm:px-5',
               active
                 ? isDark
-                  ? 'text-ink'
+                  ? 'text-white'
                   : 'text-paper'
                 : isDark
                   ? 'text-paper/60 hover:text-paper'
@@ -45,7 +45,7 @@ export function Tabs<T extends string>({ options, value, onChange, layoutId, ton
             {active && (
               <motion.span
                 layoutId={layoutId}
-                className={cn('absolute inset-0 rounded-full', isDark ? 'bg-brand-yellow' : 'bg-ink')}
+                className={cn('absolute inset-0 rounded-full', isDark ? 'bg-brand-pink' : 'bg-ink')}
                 transition={{ type: 'spring', stiffness: 380, damping: 30 }}
               />
             )}

@@ -35,19 +35,19 @@ export function QuoteSummary({ product, quantity, options, result }: QuoteSummar
 
   return (
     <Reveal delay={0.1} className="lg:sticky lg:top-28">
-      <div className="relative overflow-hidden rounded-[2rem] bg-brand-yellow p-7 text-ink md:p-9">
-        <div className="halftone absolute -left-10 -top-10 h-56 w-56 rounded-full text-ink/15" />
+      <div className="relative overflow-hidden rounded-[2rem] bg-brand-pink p-7 text-white md:p-9">
+        <div className="halftone absolute -left-10 -top-10 h-56 w-56 rounded-full text-white/15" />
 
-        <p className="relative text-sm font-semibold text-ink/60">السعر التقريبي</p>
+        <p className="relative text-sm font-semibold text-white/75">السعر التقريبي</p>
         <p className="relative mt-2 flex items-baseline gap-2 font-display font-black">
           <AnimatedNumber value={result.total} className="text-6xl tabular-nums md:text-7xl" />
           <span className="text-xl">ج.م</span>
         </p>
-        <p className="relative mt-2 text-sm text-ink/60">
-          يعني حوالي <span className="font-bold text-ink">{formatPrice(result.perUnit)}</span> لل{product.unit}
+        <p className="relative mt-2 text-sm text-white/75">
+          يعني حوالي <span className="font-bold text-white">{formatPrice(result.perUnit)}</span> لل{product.unit}
         </p>
 
-        <dl className="relative mt-7 space-y-3 border-t border-ink/15 pt-6 text-sm">
+        <dl className="relative mt-7 space-y-3 border-t border-white/25 pt-6 text-sm">
           <Row label={`طباعة ${formatNumber(quantity)} ${product.unit}`} value={formatPrice(result.base)} />
           {result.extras > 0 && <Row label="الإضافات" value={`+ ${formatPrice(result.extras)}`} />}
           <AnimatePresence>
@@ -75,7 +75,7 @@ export function QuoteSummary({ product, quantity, options, result }: QuoteSummar
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
-              className="relative mt-6 flex items-center gap-2 rounded-2xl bg-ink/10 px-4 py-3 text-sm"
+              className="relative mt-6 flex items-center gap-2 rounded-2xl bg-white/15 px-4 py-3 text-sm"
             >
               <Gift size={18} className="shrink-0" />
               <span>
@@ -89,7 +89,7 @@ export function QuoteSummary({ product, quantity, options, result }: QuoteSummar
         <Button variant="dark" size="lg" className="relative mt-7 w-full" icon={<ArrowLeft size={18} />} onClick={sendQuote}>
           اطلب العرض ده
         </Button>
-        <p className="relative mt-4 text-center text-xs text-ink/55">
+        <p className="relative mt-4 text-center text-xs text-white/70">
           * الأسعار تقريبية وبتتأكد بعد مراجعة التصميم والخامة.
         </p>
       </div>
@@ -100,8 +100,8 @@ export function QuoteSummary({ product, quantity, options, result }: QuoteSummar
 function Row({ label, value, highlight }: { label: string; value: string; highlight?: boolean }) {
   return (
     <div className="flex items-center justify-between">
-      <dt className="text-ink/65">{label}</dt>
-      <dd className={highlight ? 'font-bold text-brand-magenta' : 'font-semibold'}>{value}</dd>
+      <dt className="text-white/80">{label}</dt>
+      <dd className={highlight ? 'rounded-md bg-white/20 px-2 font-bold' : 'font-semibold'}>{value}</dd>
     </div>
   );
 }

@@ -1,20 +1,18 @@
-import { CustomCursor } from '@/components/layout/CustomCursor';
 import { Footer } from '@/components/layout/Footer';
 import { Navbar } from '@/components/layout/Navbar';
 import { Preloader } from '@/components/layout/Preloader';
 import { ScrollProgress } from '@/components/layout/ScrollProgress';
 import { WhatsAppButton } from '@/components/layout/WhatsAppButton';
-import { useSmoothScroll } from '@/hooks/useSmoothScroll';
+import { useScrollLock } from '@/hooks/useScrollLock';
 import { HomePage } from '@/pages/HomePage';
 import { ProjectModal } from '@/sections/work/ProjectModal';
 
 export default function App() {
-  useSmoothScroll();
+  useScrollLock();
 
   return (
     <>
       <Preloader />
-      <CustomCursor />
       <ScrollProgress />
       <Navbar />
 

@@ -46,10 +46,9 @@ export function Navbar() {
           <nav
             className={cn(
               'flex items-center justify-between rounded-full border py-2.5 pe-2.5 ps-5 transition-all duration-500',
-              scrolled && !menuOpen
-                ? 'border-paper/10 bg-ink/70 shadow-2xl shadow-black/40 backdrop-blur-xl'
+              scrolled || menuOpen
+                ? 'border-paper/10 bg-ink/80 shadow-2xl shadow-black/40 backdrop-blur-xl'
                 : 'border-transparent bg-transparent',
-              menuOpen && 'text-ink',
             )}
           >
             <button onClick={() => scrollToSection('top')} aria-label="الرجوع لأول الصفحة">
@@ -95,7 +94,7 @@ export function Navbar() {
                 aria-expanded={menuOpen}
                 className={cn(
                   'relative grid h-10 w-10 place-items-center rounded-full lg:hidden',
-                  menuOpen ? 'bg-ink text-paper' : 'bg-paper/10',
+                  menuOpen ? 'bg-brand-pink text-white' : 'bg-paper/10',
                 )}
               >
                 <motion.span

@@ -53,7 +53,7 @@ export function Faq() {
                         <span
                           className={cn(
                             'text-lg font-bold transition-colors duration-300 md:text-xl',
-                            open ? 'text-brand-yellow' : 'text-paper',
+                            open ? 'text-brand-pink' : 'text-paper',
                           )}
                         >
                           {faq.question}
@@ -63,7 +63,7 @@ export function Faq() {
                           transition={{ duration: 0.4, ease }}
                           className={cn(
                             'grid h-10 w-10 shrink-0 place-items-center rounded-full border transition-colors duration-300',
-                            open ? 'border-brand-yellow bg-brand-yellow text-ink' : 'border-paper/20',
+                            open ? 'border-brand-pink bg-brand-pink text-white' : 'border-paper/20',
                           )}
                         >
                           <Plus size={18} />

@@ -1,9 +1,10 @@
-# نقطة — Landing Page (دعاية · إعلان · طباعة)
+# ميركادو (Mercado) — Landing Page
 
-لاندينج بيدج لشركة دعاية وإعلان ومطبعة، معمولة بـ **React + TypeScript + Redux Toolkit**،
-وفيها موشن وأنيميشن وانتقالات ناعمة، وكل الداتا **Dummy** وجاهزة تتبدّل بـ API حقيقي.
+لاندينج بيدج لـ **ميركادو للدعاية والتسويق والطباعة**، معمولة بـ **React + TypeScript + Redux Toolkit**،
+وفيها موشن وأنيميشن وفيديو شوريل، وكل المحتوى **Dummy** وجاهز يتبدّل بـ API حقيقي.
 
-> اسم الشركة واللوجو والأرقام والعملاء كلهم وهميين (للعرض بس) — غيّرهم من `src/config` و `src/data`.
+> الاسم واللوجو والتليفون والموقع بتوع ميركادو. الأعمال والأرقام والآراء تجريبية (للعرض) — غيّرها من `src/data`.
+> اللوجو مرسوم SVG في `src/components/ui/Logo.tsx`؛ لو العميل بعت ملف اللوجو الأصلي حطه مكانه.
 
 ---
 
@@ -24,26 +25,28 @@ npm run preview    # تجربة نسخة الـ build
 | UI | React 18 + TypeScript + Tailwind CSS |
 | State + الداتا | Redux Toolkit + RTK Query |
 | الأنيميشن | Framer Motion |
-| Smooth scroll | Lenis |
+| فيديو الشوريل | GSAP + Playwright + ffmpeg (`scripts/reel`) |
 | الأيقونات | lucide-react |
 
 ## أقسام الصفحة
 
-1. **Preloader** — 3 دواير حبر (C / M / Y) بيتقابلوا + عدّاد + ستارة بتطلع لفوق
-2. **Hero** — عنوان بيطلع سطر سطر، كلمة بتتغير، مطبوعات عايمة بتتحرك مع الماوس (parallax)
-3. **Ribbons** — شريطين بيجروا عكس بعض
-4. **About** — النص بيتلوّن كلمة كلمة مع الـ scroll + أرقام بتعد
-5. **Services** — فلتر (الكل / دعاية / طباعة) + كروت بكشاف نور مع الماوس
-6. **Work** — بورتفوليو بفلتر + Modal بيكبر من الكارت (shared layout animation)
-7. **Process** — السكشن بيثبت والخطوات بتتحرك بالعرض مع الـ scroll
-8. **Pricing** — حاسبة أسعار تفاعلية، وبتملا فورم التواصل لوحدها
-9. **Testimonials** — سلايدر أوتوماتيك
-10. **Clients** — شريط لوجوهات
-11. **FAQ** — أكورديون
-12. **Contact** — فورم بـ validation + رسالة نجاح متحركة
-13. **Footer** — اسم كبير بيتملي ألوان مع الـ hover
+1. **Preloader** — لوجو ميركادو بيترسم (الدايرة ← M ← النقطة ← MERCADO) + عدّاد + ستارة
+2. **Hero** — عنوان بيطلع سطر سطر، كلمة بتتغير، ومطبوعات بهوية ميركادو
+3. **Ribbons** — شريطين (بينك وزبرجدي) بيجروا عكس بعض
+4. **Showreel** — فيديو موشن جرافيك 15 ثانية بيكبر وانت داخل عليه
+5. **About** — النص بيتلوّن كلمة كلمة مع الـ scroll + أرقام بتعد
+6. **Services** — فلتر (الكل / دعاية / طباعة) + كروت بكشاف نور مع الماوس
+7. **Work** — بورتفوليو بفلتر + Modal بيكبر من الكارت (shared layout animation)
+8. **Process** — السكشن بيثبت والخطوات بتتحرك بالعرض مع الـ scroll
+9. **Pricing** — حاسبة أسعار تفاعلية، وبتملا فورم التواصل لوحدها
+10. **Testimonials** — سلايدر أوتوماتيك
+11. **Clients** — شريط لوجوهات
+12. **FAQ** — أكورديون
+13. **Contact** — فورم بـ validation + رسالة نجاح متحركة
+14. **Footer** — MERCADO كبيرة بتترسم حرف حرف
 
-وكمان: ناف بار بيستخبى وانت نازل، منيو موبايل، cursor مخصص، شريط تقدّم، وزرار واتساب.
+وكمان: ناف بار بيستخبى وانت نازل، منيو موبايل، شريط تقدّم، وزرار واتساب.
+الـ scroll طبيعي بتاع المتصفح (من غير مكتبات).
 
 ---
 
@@ -80,9 +83,9 @@ src/
 │   ├── ui/              # قطع بتتكرر: Button, Reveal, SplitText, Marquee, Counter ...
 │   └── layout/          # Navbar, Footer, Preloader, Cursor ...
 │
-├── sections/            # كل سكشن في فولدر لوحده
+├── sections/            # كل سكشن في فولدر لوحده (hero, showreel, services ...)
 ├── pages/HomePage.tsx   # ترتيب السكاشن
-├── hooks/               # useSmoothScroll, useActiveSection ...
+├── hooks/               # useScrollLock, useActiveSection ...
 ├── lib/                 # motion.ts (إعدادات الحركة), scroll.ts, utils.ts, icons.ts
 └── types/               # كل الـ Types في مكان واحد
 ```
@@ -125,16 +128,28 @@ RTK Query بيتكفّل بالـ loading والكاش، ولو الداتا ل�
 | الخدمات / الأعمال / الآراء / الأسئلة | `src/data/` |
 | الأسعار والخصومات | `src/data/quote.ts` |
 | معادلة حساب السعر | `src/features/quote/calculateQuote.ts` |
-| الألوان | `tailwind.config.js` → `colors` |
+| الألوان (بينك / زبرجدي / رمادي) | `tailwind.config.js` → `colors` |
 | الخطوط | `index.html` (Google Fonts) + `tailwind.config.js` → `fontFamily` |
 | سرعة ونعومة الحركة | `src/lib/motion.ts` |
 | ترتيب السكاشن / شيل سكشن | `src/pages/HomePage.tsx` |
 | أيقونة جديدة | ضيفها في `src/lib/icons.ts` واستخدم اسمها في الداتا |
+| الفيديو | عدّل `scripts/reel/reel.html` وشغّل `node scripts/reel/render.cjs` |
 
 **أغلفة الأعمال:** مرسومة بـ CSS (موك أب) بألوان كل مشروع — في `ProjectCover.tsx`.
 لو عندك صور حقيقية للشغل، حط `<img>` مكان `<Mockup />`.
 
 **كلمة ملوّنة في سكشن "مين إحنا":** حطها بين نجمتين في `site.about` — مثال: `*إبداعي*`.
+
+## فيديو الشوريل
+
+الفيديو (`public/video/mercado-reel.mp4`) معمول كود: موشن جرافيك بـ HTML + GSAP في `scripts/reel/reel.html`.
+تقدر تفتح الملف ده في المتصفح وتتفرج عليه شغال، ولما تعدّل فيه طلّع الفيديو من جديد:
+
+```bash
+node scripts/reel/render.cjs   # محتاج Playwright و ffmpeg
+```
+
+بيطلع فيديو 1920×1080 + صورة غلاف. ولو عندك فيديو تاني جاهز، حطه بنفس الاسم في `public/video`.
 
 ## ربط API حقيقي
 

@@ -20,14 +20,14 @@ export function Ribbons() {
 
   return (
     <section ref={ref} aria-label="خدماتنا باختصار" className="relative z-10 py-12 md:py-20">
-      <motion.div style={{ x: shiftA, rotate: 3 }} className="-mx-10 bg-brand-magenta py-3 text-ink md:py-4">
+      <motion.div style={{ x: shiftA, rotate: 3 }} className="-mx-10 bg-brand-teal py-3 text-ink md:py-4">
         <Marquee speed={55} reverse>
           {items}
         </Marquee>
       </motion.div>
       <motion.div
         style={{ x: shiftB, rotate: -2 }}
-        className="relative -mx-10 -mt-12 bg-brand-yellow py-3 text-ink shadow-[0_25px_60px_-15px_rgba(0,0,0,0.7)] md:-mt-16 md:py-4"
+        className="relative -mx-10 -mt-12 bg-brand-pink py-3 text-white shadow-[0_25px_60px_-15px_rgba(0,0,0,0.7)] md:-mt-16 md:py-4"
       >
         <Marquee speed={45}>{items}</Marquee>
       </motion.div>

@@ -18,7 +18,7 @@ interface SplitTextProps {
 export function SplitText({
   text,
   highlight = '',
-  highlightClassName = 'text-brand-yellow',
+  highlightClassName = 'text-brand-pink',
   className,
   delay = 0,
 }: SplitTextProps) {

@@ -8,8 +8,8 @@ import { Skeleton } from '@/components/ui/Skeleton';
 import { site } from '@/config/site';
 import { cn } from '@/lib/utils';
 
-const highlightColors = ['text-brand-yellow', 'text-brand-magenta', 'text-brand-cyan'];
-const statColors = ['text-brand-cyan', 'text-brand-magenta', 'text-brand-yellow', 'text-paper'];
+const highlightColors = ['text-brand-pink', 'text-brand-teal', 'text-brand-pink'];
+const statColors = ['text-brand-teal', 'text-brand-pink', 'text-paper', 'text-brand-teal'];
 
 export function About() {
   const { data: stats, isLoading } = useGetStatsQuery();
@@ -19,7 +19,7 @@ export function About() {
       <Container>
         <Reveal>
           <span className="inline-flex items-center gap-2 rounded-full border border-paper/15 px-3.5 py-1.5 text-sm font-medium text-paper/80">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-brand-magenta" />
+            <span className="h-2 w-2 rounded-full bg-brand-pink" />
             مين إحنا
           </span>
         </Reveal>

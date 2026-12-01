@@ -29,13 +29,13 @@ export function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="relative mx-2 overflow-hidden rounded-[2rem] bg-brand-yellow py-24 text-ink md:mx-4 md:rounded-[3rem] md:py-32"
+      className="relative mx-2 overflow-hidden rounded-[2rem] bg-brand-pink py-24 text-white md:mx-4 md:rounded-[3rem] md:py-32"
     >
-      <Quote aria-hidden className="absolute -bottom-16 -left-10 h-96 w-96 rotate-180 text-ink/[0.06]" />
+      <Quote aria-hidden className="absolute -bottom-16 -left-10 h-96 w-96 rotate-180 text-white/10" />
 
       <Container className="relative">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <SectionHeading tone="light" eyebrow="آراء العملاء" title="كلامهم أحلى من كلامنا" highlight="كلامهم" />
+          <SectionHeading tone="brand" eyebrow="آراء العملاء" title="كلامهم أحلى من كلامنا" highlight="كلامهم" />
           <div className="flex gap-3">
             <NavButton label="السابق" onClick={() => go(-1)}>
               <ChevronRight size={22} />
@@ -52,7 +52,7 @@ export function Testimonials() {
           onMouseLeave={() => setPaused(false)}
         >
           {isLoading || !testimonial ? (
-            <Skeleton className="h-64 bg-ink/10" />
+            <Skeleton className="h-64 bg-white/15" />
           ) : (
             <AnimatePresence mode="wait" custom={direction}>
               <motion.figure
@@ -72,12 +72,12 @@ export function Testimonials() {
                   “{testimonial.quote}”
                 </blockquote>
                 <figcaption className="mt-10 flex items-center gap-4">
-                  <span className="grid h-14 w-14 place-items-center rounded-full bg-ink font-display text-xl font-black text-brand-yellow">
+                  <span className="grid h-14 w-14 place-items-center rounded-full bg-white font-display text-xl font-black text-brand-pink">
                     {testimonial.name.replace('د. ', '').charAt(0)}
                   </span>
                   <div>
                     <p className="font-bold">{testimonial.name}</p>
-                    <p className="text-sm text-ink/60">
+                    <p className="text-sm text-white/75">
                       {testimonial.role} · {testimonial.company}
                     </p>
                   </div>
@@ -94,18 +94,18 @@ export function Testimonials() {
               key={item.id}
               aria-label={`رأي ${i + 1}`}
               onClick={() => setSlide([i, i > index ? 1 : -1])}
-              className="h-1.5 w-12 overflow-hidden rounded-full bg-ink/15"
+              className="h-1.5 w-12 overflow-hidden rounded-full bg-white/25"
             >
               {i === index && (
                 <motion.span
                   key={`${index}-${paused}`}
-                  className="block h-full origin-right rounded-full bg-ink"
+                  className="block h-full origin-right rounded-full bg-white"
                   initial={{ scaleX: paused ? 1 : 0 }}
                   animate={{ scaleX: 1 }}
                   transition={{ duration: paused ? 0 : AUTOPLAY_MS / 1000, ease: 'linear' }}
                 />
               )}
-              {i < index && <span className="block h-full rounded-full bg-ink/40" />}
+              {i < index && <span className="block h-full rounded-full bg-white/60" />}
             </button>
           ))}
         </div>
@@ -121,7 +121,7 @@ function NavButton({ children, label, onClick }: { children: React.ReactNode; la
       aria-label={label}
       whileHover={{ scale: 1.08 }}
       whileTap={{ scale: 0.92 }}
-      className="grid h-14 w-14 place-items-center rounded-full border-2 border-ink transition-colors hover:bg-ink hover:text-brand-yellow"
+      className="grid h-14 w-14 place-items-center rounded-full border-2 border-white transition-colors hover:bg-white hover:text-brand-pink"
     >
       {children}
     </motion.button>

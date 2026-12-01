@@ -1,6 +1,6 @@
 import type { IconName } from '@/lib/icons';
 
-export type BrandColor = 'cyan' | 'magenta' | 'yellow';
+export type BrandColor = 'pink' | 'teal' | 'gray';
 
 /* ---------- الخدمات ---------- */
 export type ServiceCategory = 'ads' | 'print';

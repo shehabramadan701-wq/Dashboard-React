@@ -48,7 +48,6 @@ export function ProjectModal() {
           />
 
           <motion.div
-            data-lenis-prevent
             role="dialog"
             aria-modal="true"
             aria-label={project.title}

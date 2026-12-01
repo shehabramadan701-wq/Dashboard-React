@@ -67,7 +67,7 @@ export function ContactForm() {
               transition={{ duration: 0.5, ease }}
             >
               <motion.span
-                className="grid h-24 w-24 place-items-center rounded-full bg-brand-yellow text-ink"
+                className="grid h-24 w-24 place-items-center rounded-full bg-brand-teal text-white"
                 initial={{ scale: 0, rotate: -180 }}
                 animate={{ scale: 1, rotate: 0 }}
                 transition={{ type: 'spring', stiffness: 200, damping: 12, delay: 0.15 }}
@@ -159,7 +159,7 @@ export function ContactForm() {
               </Field>
 
               {failed && (
-                <p className="rounded-2xl bg-brand-magenta/15 px-4 py-3 text-sm text-brand-magenta">
+                <p className="rounded-2xl bg-brand-pink/15 px-4 py-3 text-sm text-brand-pink">
                   حصلت مشكلة في الإرسال، جرّب تاني أو كلّمنا واتساب.
                 </p>
               )}
@@ -189,7 +189,7 @@ function Field({ label, error, children }: { label: string; error?: string; chil
       <AnimatePresence>
         {error && (
           <motion.span
-            className="mt-1.5 block text-xs text-brand-magenta"
+            className="mt-1.5 block text-xs text-brand-pink"
             initial={{ opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
@@ -204,6 +204,6 @@ function Field({ label, error, children }: { label: string; error?: string; chil
 
 const inputClass = (error?: string) =>
   cn(
-    'w-full rounded-2xl border bg-ink-800/80 px-5 text-paper outline-none transition-colors duration-300 placeholder:text-paper/30 focus:border-brand-yellow',
-    error ? 'border-brand-magenta' : 'border-paper/10',
+    'w-full rounded-2xl border bg-ink-800/80 px-5 text-paper outline-none transition-colors duration-300 placeholder:text-paper/30 focus:border-brand-teal',
+    error ? 'border-brand-pink' : 'border-paper/10',
   );

@@ -3,11 +3,11 @@ export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
-      // 🎨 ألوان البراند — غيّرها من هنا وهتتغير في الموقع كله
+      // 🎨 ألوان البراند (ميركادو) — غيّرها من هنا وهتتغير في الموقع كله
       colors: {
-        ink: { DEFAULT: '#0B0B0F', 800: '#121219', 700: '#1B1B24', 600: '#272732' },
-        paper: { DEFAULT: '#F5F0E6', 200: '#EBE4D6' },
-        brand: { cyan: '#1EC8F2', magenta: '#FF2E88', yellow: '#FFD43B' },
+        ink: { DEFAULT: '#1B1C21', 800: '#23252B', 700: '#2D2F36', 600: '#3A3D45' }, // رمادي غامق
+        paper: { DEFAULT: '#F2F2F4', 200: '#E3E4E8' }, // رمادي فاتح
+        brand: { pink: '#E2268F', teal: '#22B5AF', gray: '#8B8E98' },
       },
       // 🔤 الخطوط (متحمّلة من Google Fonts في index.html)
       fontFamily: {

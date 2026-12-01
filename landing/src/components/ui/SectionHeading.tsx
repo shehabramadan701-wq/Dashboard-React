@@ -10,8 +10,8 @@ interface SectionHeadingProps {
   highlight?: string;
   description?: ReactNode;
   align?: 'start' | 'center';
-  /** dark = على خلفية غامقة، light = على خلفية فاتحة */
-  tone?: 'dark' | 'light';
+  /** dark = على خلفية غامقة، light = على خلفية فاتحة، brand = على خلفية بينك */
+  tone?: 'dark' | 'light' | 'brand';
   className?: string;
 }
 
@@ -24,7 +24,7 @@ export function SectionHeading({
   tone = 'dark',
   className,
 }: SectionHeadingProps) {
-  const isDark = tone === 'dark';
+  const styles = tones[tone];
 
   return (
     <div className={cn('max-w-3xl', align === 'center' && 'mx-auto text-center', className)}>
@@ -32,10 +32,10 @@ export function SectionHeading({
         <span
           className={cn(
             'inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-medium',
-            isDark ? 'border-paper/15 text-paper/80' : 'border-ink/15 text-ink/70',
+            styles.eyebrow,
           )}
         >
-          <span className="h-2 w-2 animate-pulse rounded-full bg-brand-magenta" />
+          <span className={cn('h-2 w-2 rounded-full', styles.dot)} />
           {eyebrow}
         </span>
       </Reveal>
@@ -44,7 +44,7 @@ export function SectionHeading({
         <SplitText
           text={title}
           highlight={highlight}
-          highlightClassName={isDark ? 'text-brand-yellow' : 'text-brand-magenta'}
+          highlightClassName={styles.highlight}
         />
       </h2>
 
@@ -53,7 +53,7 @@ export function SectionHeading({
           <p
             className={cn(
               'mt-5 text-lg leading-relaxed',
-              isDark ? 'text-paper/60' : 'text-ink/60',
+              styles.description,
               align === 'center' && 'mx-auto max-w-2xl',
             )}
           >
@@ -64,3 +64,24 @@ export function SectionHeading({
     </div>
   );
 }
+
+const tones = {
+  dark: {
+    eyebrow: 'border-paper/15 text-paper/80',
+    dot: 'bg-brand-pink',
+    highlight: 'text-brand-pink',
+    description: 'text-paper/60',
+  },
+  light: {
+    eyebrow: 'border-ink/15 text-ink/70',
+    dot: 'bg-brand-pink',
+    highlight: 'text-brand-pink',
+    description: 'text-ink/60',
+  },
+  brand: {
+    eyebrow: 'border-white/30 text-white/90',
+    dot: 'bg-white',
+    highlight: 'text-ink',
+    description: 'text-white/80',
+  },
+};

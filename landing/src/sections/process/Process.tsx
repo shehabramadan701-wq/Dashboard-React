@@ -8,9 +8,9 @@ import { cn } from '@/lib/utils';
 import type { BrandColor, ProcessStep } from '@/types';
 
 const colors: Record<BrandColor, { text: string; bg: string; border: string }> = {
-  cyan: { text: 'text-brand-cyan', bg: 'bg-brand-cyan', border: 'group-hover:border-brand-cyan/50' },
-  magenta: { text: 'text-brand-magenta', bg: 'bg-brand-magenta', border: 'group-hover:border-brand-magenta/50' },
-  yellow: { text: 'text-brand-yellow', bg: 'bg-brand-yellow', border: 'group-hover:border-brand-yellow/50' },
+  pink: { text: 'text-brand-pink', bg: 'bg-brand-pink text-white', border: 'group-hover:border-brand-pink/50' },
+  teal: { text: 'text-brand-teal', bg: 'bg-brand-teal text-white', border: 'group-hover:border-brand-teal/50' },
+  gray: { text: 'text-paper', bg: 'bg-paper text-ink', border: 'group-hover:border-paper/40' },
 };
 
 /**
@@ -60,7 +60,7 @@ export function Process() {
             </div>
             <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-paper/10">
               <motion.div
-                className="h-full origin-right rounded-full bg-gradient-to-l from-brand-cyan via-brand-magenta to-brand-yellow"
+                className="h-full origin-right rounded-full bg-gradient-to-l from-brand-pink to-brand-teal"
                 style={{ scaleX: progress }}
               />
             </div>
@@ -102,7 +102,7 @@ function StepCard({ step, index }: { step: ProcessStep; index: number }) {
       </span>
 
       <div className="relative flex items-center justify-between">
-        <span className={cn('grid h-14 w-14 place-items-center rounded-2xl text-ink', color.bg)}>
+        <span className={cn('grid h-14 w-14 place-items-center rounded-2xl', color.bg)}>
           <Icon name={step.icon} size={24} />
         </span>
         <span className="rounded-full border border-paper/15 px-3 py-1 text-xs text-paper/60">{step.duration}</span>
