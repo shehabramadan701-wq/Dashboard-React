@@ -132,6 +132,7 @@ RTK Query بيتكفّل بالـ loading والكاش، ولو الداتا ل�
 | الخطوط | `index.html` (Google Fonts) + `tailwind.config.js` → `fontFamily` |
 | سرعة ونعومة الحركة | `src/lib/motion.ts` |
 | ترتيب السكاشن / شيل سكشن | `src/pages/HomePage.tsx` |
+| الـ Hero الأول ولا الفيديو الأول | `src/config/layout.ts` (أو من اللينك: `?layout=video-first`) |
 | أيقونة جديدة | ضيفها في `src/lib/icons.ts` واستخدم اسمها في الداتا |
 | الفيديو | عدّل `scripts/reel/reel.html` وشغّل `node scripts/reel/render.cjs` |
 

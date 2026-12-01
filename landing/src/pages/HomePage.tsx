@@ -1,3 +1,4 @@
+import { getPageLayout } from '@/config/layout';
 import { About } from '@/sections/about/About';
 import { Clients } from '@/sections/clients/Clients';
 import { Contact } from '@/sections/contact/Contact';
@@ -11,13 +12,25 @@ import { Showreel } from '@/sections/showreel/Showreel';
 import { Testimonials } from '@/sections/testimonials/Testimonials';
 import { Work } from '@/sections/work/Work';
 
+const layout = getPageLayout();
+
 /** ترتيب أقسام الصفحة — عايز تشيل أو تبدّل سكشن؟ من هنا */
 export function HomePage() {
   return (
     <>
-      <Hero />
-      <Ribbons />
-      <Showreel />
+      {layout === 'video-first' ? (
+        <>
+          <Showreel placement="top" />
+          <Ribbons />
+          <Hero />
+        </>
+      ) : (
+        <>
+          <Hero />
+          <Ribbons />
+          <Showreel />
+        </>
+      )}
       <About />
       <Services />
       <Work />

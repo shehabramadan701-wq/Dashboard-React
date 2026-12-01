@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
+import { AnimatePresence, motion, useInView, useScroll, useTransform } from 'framer-motion';
 import { ArrowLeft, Play, Star } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useAppSelector } from '@/app/hooks';
@@ -16,6 +16,9 @@ const { hero } = site;
 export function Hero() {
   const introDone = useAppSelector((state) => state.ui.introDone);
   const sectionRef = useRef<HTMLElement>(null);
+  // الحركة بتبدأ لما الـ Preloader يخلص والسكشن يبان (لو مش أول حاجة في الصفحة)
+  const inView = useInView(sectionRef, { once: true, amount: 0.25 });
+  const active = introDone && inView;
 
   // وانت نازل: المحتوى بيتحرك أبطأ ويختفي بهدوء
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] });
@@ -30,7 +33,7 @@ export function Hero() {
         <motion.div
           style={{ y: contentY, opacity: contentOpacity }}
           initial="hidden"
-          animate={introDone ? 'show' : 'hidden'}
+          animate={active ? 'show' : 'hidden'}
           variants={stagger(0.12, 0.15)}
         >
           <motion.span
@@ -95,7 +98,7 @@ export function Hero() {
           </motion.div>
         </motion.div>
 
-        <HeroVisual active={introDone} />
+        <HeroVisual active={active} />
       </Container>
     </section>
   );
