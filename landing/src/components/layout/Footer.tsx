@@ -85,9 +85,11 @@ export function Footer() {
         </span>
       </motion.div>
 
-      <Container className="flex flex-col items-center justify-between gap-4 border-t border-paper/10 py-6 text-sm text-paper/45 sm:flex-row">
+      {/* مسافة على الشمال علشان زرار الواتساب العايم ميغطيش زرار "لفوق" */}
+      <Container className="flex flex-col items-center justify-between gap-4 border-t border-paper/10 pb-24 pt-6 text-sm text-paper/45 sm:flex-row sm:pb-6 sm:pe-24">
         <p>
           © {new Date().getFullYear()} {site.name}. كل الحقوق محفوظة.
+          {site.demoNote && <span className="block text-xs text-paper/35 sm:inline sm:ms-3">{site.demoNote}</span>}
         </p>
         <button
           onClick={() => scrollToSection('top')}

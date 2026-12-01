@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, Check, ChevronDown, Loader2 } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
+import { USE_MOCK } from '@/api/client';
 import { useGetServicesQuery, useSendMessageMutation } from '@/api/landingApi';
 import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { Button } from '@/components/ui/Button';
@@ -75,6 +76,9 @@ export function ContactForm() {
               </motion.span>
               <h3 className="mt-8 text-3xl font-black">تمام يا {sentTo}! 🎉</h3>
               <p className="mt-3 max-w-xs text-paper/60">رسالتك وصلت، وهنكلّمك خلال ساعتين بالكتير.</p>
+              {USE_MOCK && (
+                <p className="mt-2 text-xs text-paper/40">(نسخة عرض — الفورم لسه مش متوصّل بسيرفر)</p>
+              )}
               <Button variant="outline" className="mt-8" onClick={() => setSentTo(null)}>
                 ابعت رسالة تانية
               </Button>
